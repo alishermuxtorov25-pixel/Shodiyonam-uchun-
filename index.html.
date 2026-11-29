@@ -1,0 +1,120 @@
+<!DOCTYPE html>  <html lang="uz">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1">  
+<title>Shodiyonam ❤️</title>  
+<style>  
+*{box-sizing:border-box}  
+body{  
+ margin:0;  
+ height:100vh;  
+ overflow:hidden;  
+ display:flex;  
+ align-items:center;  
+ justify-content:center;  
+ text-align:center;  
+ color:white;  
+ font-family:Arial,sans-serif;  
+ background:linear-gradient(135deg,#ff77aa,#d41470,#710044);  
+}  
+.box{  
+ position:relative;  
+ z-index:2;  
+ padding:20px;  
+ width:100%;  
+}  
+.heart{  
+ font-size:95px;  
+ animation:beat 1s infinite;  
+}  
+h1{  
+ font-size:clamp(30px,8vw,43px);  
+ line-height:1.4;  
+}  
+button{  
+ background:white;  
+ color:#df2875;  
+ border:0;  
+ border-radius:40px;  
+ padding:17px 32px;  
+ font-size:21px;  
+ font-weight:bold;  
+ cursor:pointer;  
+}  
+#message{display:none}  
+.float{  
+ position:fixed;  
+ left:50%;  
+ top:50%;  
+ font-size:25px;  
+ font-weight:bold;  
+ white-space:nowrap;  
+ pointer-events:none;  
+ z-index:1;  
+ animation:fly 4s ease-out forwards;  
+}  
+@keyframes beat{  
+ 50%{transform:scale(1.18)}  
+}  
+@keyframes fly{  
+ 0%{  
+  transform:translate(0,0) scale(.5) rotate(0deg);  
+  opacity:1;  
+ }  
+ 100%{  
+  transform:translate(var(--x),var(--y))  
+  scale(1.5) rotate(var(--r));  
+  opacity:0;  
+ }  
+}  
+</style>  
+</head>  
+<body>  <div class="box">  
+ <div class="heart">❤️</div>  
+ <h1 id="message">Meni bos ❤️</h1>  
+ <button id="btn" onclick="next()">Bos ❤️</button>  
+</div>  <script>  
+let step=0;  
+  
+function next(){  
+ step++;  
+  
+ const msg=document.getElementById("message");  
+ const btn=document.getElementById("btn");  
+  
+ if(step===1){  
+  msg.style.display="block";  
+  msg.innerHTML=  
+  "Sani sevaman, Shodiyonam ♥️<br><br>Har doim yonimda bo‘l ♥️";  
+  btn.innerText="Yana bos ❤️";  
+ }  
+ else{  
+  msg.innerHTML="Shodiyonam ♥️";  
+  btn.innerText="Yana bos ❤️";  
+  
+  for(let i=0;i<100;i++){  
+   setTimeout(()=>{  
+    let x=document.createElement("div");  
+    x.className="float";  
+  
+    x.innerText=Math.random()<0.6  
+    ?"♥️ Shodiyonam ♥️":"❤️";  
+  
+    x.style.setProperty(  
+     "--x",(Math.random()*180-90)+"vw"  
+    );  
+    x.style.setProperty(  
+     "--y",(Math.random()*180-90)+"vh"  
+    );  
+    x.style.setProperty(  
+     "--r",(Math.random()*720-360)+"deg"  
+    );  
+  
+    document.body.appendChild(x);  
+    setTimeout(()=>x.remove(),4500);  
+   },i*70);  
+  }  
+ }  
+}  
+</script>  </body>  
+</html>
